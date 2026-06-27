@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Pranav Suresh | Business & Tech Automation Portfolio</title>
+  <meta name="description" content="Portfolio of Pranav Suresh, a BBA Student at Wilfrid Laurier University specializing in Business Development, Corporate Partnerships, Marketing, and Tech Automation (Gumloop, Python, HTML/CSS).">
+  <meta name="keywords" content="Pranav Suresh, BBA, Wilfrid Laurier University, CaseHacks, Waterloo Blockchain, Business Development, Tech Automation, Gumloop, Python, personal CRM">
+  <meta name="author" content="Pranav Suresh">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Pranav Suresh | Business & Tech Automation Portfolio">
+  <meta property="og:description" content="BBA Student at Wilfrid Laurier University specializing in Business Development, Marketing, and Tech Automation.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-midnight">
+
+  <!-- Custom Cursor Blob (Follows mouse) -->
+  <div id="cursor-glow" class="cursor-glow"></div>
+
+  <!-- Background Interactive Particles Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Glowing Background Orbs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <!-- Main Wrapper -->
+  <div class="app-container">
+
+    <!-- Sticky Navigation Header -->
+    <header class="main-header" id="navbar">
+      <div class="header-inner">
+        <a href="#" class="logo">
+          <span class="logo-accent">&lt;</span>Pranav<span class="logo-accent">.S /&gt;</span>
+        </a>
+        
+        <!-- Desktop Nav -->
+        <nav class="desktop-nav" aria-label="Main Navigation">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#terminal" class="nav-link">Terminal</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <a href="resume.pdf" target="_blank" class="nav-link"><i class="far fa-file-pdf"></i> Resume</a>
+        </nav>
+
+        <!-- Right Utilities (Theme & CTA) -->
+        <div class="header-utilities">
+          <div class="theme-selector-wrapper">
+            <button id="theme-btn" class="theme-toggle-btn" aria-label="Change Theme" title="Switch Theme">
+              <i class="fas fa-palette"></i>
+            </button>
+            <div id="theme-dropdown" class="theme-dropdown">
+              <button class="theme-opt-btn active" data-theme="midnight">
+                <span class="color-dot midnight-dot"></span> Midnight Neon
+              </button>
+              <button class="theme-opt-btn" data-theme="cyberpunk">
+                <span class="color-dot cyberpunk-dot"></span> Cyberpunk Grid
+              </button>
+              <button class="theme-opt-btn" data-theme="emerald">
+                <span class="color-dot emerald-dot"></span> Emerald Forest
+              </button>
+              <button class="theme-opt-btn" data-theme="light">
+                <span class="color-dot light-dot"></span> Minimal Light
+              </button>
+            </div>
+          </div>
+          
+          <a href="#contact" class="btn-nav-cta">Let's Connect</a>
+          
+          <!-- Mobile Menu Toggle -->
+          <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Mobile Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Overlay -->
+      <div id="mobile-nav" class="mobile-nav-overlay">
+        <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+          <a href="#about" class="mobile-nav-link">About</a>
+          <a href="#experience" class="mobile-nav-link">Experience</a>
+          <a href="#projects" class="mobile-nav-link">Projects</a>
+          <a href="#terminal" class="mobile-nav-link">Terminal</a>
+          <a href="#skills" class="mobile-nav-link">Skills</a>
+          <a href="#contact" class="mobile-nav-link">Contact</a>
+          <a href="resume.pdf" target="_blank" class="mobile-nav-link"><i class="far fa-file-pdf"></i> Resume</a>
+          <a href="#contact" class="btn-mobile-cta">Let's Connect</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main>
+
+      <!-- HERO SECTION -->
+      <section id="about" class="hero-section scroll-reveal">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fas fa-graduation-cap"></i> Wilfrid Laurier University BBA
+          </div>
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text text-name">Pranav Suresh</span>
+          </h1>
+          <h2 class="hero-subtitle">
+            I'm a <span id="typing-text" class="accent-text"></span><span class="typing-cursor">|</span>
+          </h2>
+          <p class="hero-desc">
+            Laurier BBA student focused on business development and tech automation. I secure sponsorships for high-impact events and build workflows to automate manual operations.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary-glow">View Projects</a>
+            <a href="resume.pdf" target="_blank" class="btn-secondary-border">
+              <i class="far fa-file-pdf"></i> Resume
+            </a>
+            <a href="#terminal" class="btn-secondary-border">
+              <i class="fas fa-terminal"></i> Try Terminal
+            </a>
+          </div>
+          
+          <!-- Social Badges -->
+          <div class="hero-socials">
+            <a href="https://www.linkedin.com/in/pranavs-suresh" target="_blank" rel="noopener" aria-label="LinkedIn Profile" class="social-icon-btn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:pranavsuri829@gmail.com" aria-label="Email Pranav" class="social-icon-btn">
+              <i class="far fa-envelope"></i>
+            </a>
+            <a href="tel:519-259-2299" aria-label="Call Pranav" class="social-icon-btn">
+              <i class="fas fa-phone-alt"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Stats Dashboard & Portrait -->
+        <div class="hero-visual">
+          <div class="profile-photo-frame glass-panel">
+            <img src="profile.jpg" alt="Pranav Suresh" class="profile-photo-img">
+          </div>
+          <div class="glass-dashboard">
+            <div class="dashboard-header">
+              <span class="dash-dot dash-dot-red"></span>
+              <span class="dash-dot dash-dot-yellow"></span>
+              <span class="dash-dot dash-dot-green"></span>
+              <span class="dash-title">Laurier BBA Stats</span>
+            </div>
+            <div class="dashboard-grid">
+              <div class="stat-card">
+                <span class="stat-num gradient-text" id="stat-sponsorship">$5K+</span>
+                <span class="stat-label">Sponsorships Secured</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-num gradient-text" id="stat-attendees">200+</span>
+                <span class="stat-label">Event Attendees</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-num gradient-text" id="stat-automations">3+</span>
+                <span class="stat-label">Automation Agents Shipped</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-num gradient-text" id="stat-location">Waterloo</span>
+                <span class="stat-label">Based in ON</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE TIMELINE SECTION -->
+      <section id="experience" class="section-wrapper scroll-reveal">
+        <div class="section-header">
+          <span class="section-tag">Career Journey</span>
+          <h2 class="section-title">Leadership & Experience</h2>
+          <div class="accent-bar"></div>
+        </div>
+
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+          
+          <!-- Experience Item 1: CaseHacks -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Dec 2025 – May 2026</div>
+            <div class="timeline-card glass-panel">
+              <div class="card-header-main">
+                <div class="card-title-group">
+                  <h3 class="card-org">CaseHacks</h3>
+                  <h4 class="card-role">Director of Corporate</h4>
+                </div>
+                <div class="card-location"><i class="fas fa-map-marker-alt"></i> Waterloo, ON</div>
+              </div>
+              <ul class="card-bullets">
+                <li>Secured **Scotiabank** as headline sponsor through end-to-end partnership outreach, enabling a **$5,000 prize pool** and 200+ participant competition across 40 teams and 16 judges.</li>
+                <li>Built a repeatable sponsorship outreach playbook standardizing pitch decks and follow-up cadences, increasing corporate partner retention for future competition cycles.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Experience Item 2: Luminwell -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Jul 2025 – Apr 2026</div>
+            <div class="timeline-card glass-panel">
+              <div class="card-header-main">
+                <div class="card-title-group">
+                  <h3 class="card-org">Luminwell</h3>
+                  <h4 class="card-role">Marketing Manager</h4>
+                </div>
+                <div class="card-location"><i class="fas fa-globe"></i> Remote</div>
+              </div>
+              <ul class="card-bullets">
+                <li>Grew brand engagement by **30%** and reached **5,000+ impressions** by producing 5 branded assets in Canva and Figma across multi-channel Instagram campaigns.</li>
+                <li>Converted **75 student sign-ups** across 2 hosted events by scripting and publishing targeted event promotion content on Instagram.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Experience Item 3: Business Design Laurier (BDL) -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Oct 2025 – Apr 2026</div>
+            <div class="timeline-card glass-panel">
+              <div class="card-header-main">
+                <div class="card-title-group">
+                  <h3 class="card-org">Business Design Laurier</h3>
+                  <h4 class="card-role">First-Year Representative</h4>
+                </div>
+                <div class="card-location"><i class="fas fa-map-marker-alt"></i> Waterloo, ON</div>
+              </div>
+              <ul class="card-bullets">
+                <li>Drove **50+ attendees** per session across 2 club events by authoring targeted Instagram content and coordinating in-person and digital promotion logistics.</li>
+                <li>Increased first-year engagement by producing 2 audience-informed Instagram posts, generating measurable uplift in comments, likes, and club reach.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Experience Item 4: Waterloo Blockchain -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">Jan 2026 – Present</div>
+            <div class="timeline-card glass-panel">
+              <div class="card-header-main">
+                <div class="card-title-group">
+                  <h3 class="card-org">Waterloo Blockchain</h3>
+                  <h4 class="card-role">Event Associate</h4>
+                </div>
+                <div class="card-location"><i class="fas fa-map-marker-alt"></i> Waterloo, ON</div>
+              </div>
+              <ul class="card-bullets">
+                <li>Supported sponsor relations and on-site logistics for industry events featuring partners including **Coinbase** and **Domino’s**, improving operational execution and attendee experience.</li>
+                <li>Assisted in coordinating multi-partner event programming, managing communication between sponsor contacts and internal teams to ensure smooth delivery.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PROJECTS SHOWCASE SECTION -->
+      <section id="projects" class="section-wrapper scroll-reveal">
+        <div class="section-header">
+          <span class="section-tag">Interactive Demos</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <div class="accent-bar"></div>
+        </div>
+
+        <!-- Filters -->
+        <div class="project-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="tech">Tech & Automation</button>
+          <button class="filter-btn" data-filter="business">Business & Engagement</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid">
+          
+          <!-- Project 1: Startup Outreach Agent -->
+          <div class="project-card glass-panel" data-category="tech">
+            <div class="project-img-wrapper">
+              <div class="project-icon-box">
+                <i class="fas fa-robot"></i>
+              </div>
+              <span class="project-badge">Active Automation</span>
+            </div>
+            <div class="project-info">
+              <h3 class="project-card-title">Startup Outreach Agent</h3>
+              <p class="project-card-desc">
+                An automated business development outreach system targeting startup partnership roles, systematizing sequencing and follow-ups using Gumloop and Javascript.
+              </p>
+              <div class="project-tags">
+                <span>Gumloop</span>
+                <span>JavaScript</span>
+                <span>BD Outreach</span>
+                <span>APIs</span>
+              </div>
+              <div class="project-links">
+                <button class="btn-card-details" onclick="openProjectModal('outreach-agent')">
+                  Learn More <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Outreach CRM -->
+          <div class="project-card glass-panel" data-category="tech">
+            <div class="project-img-wrapper">
+              <div class="project-icon-box">
+                <i class="fas fa-address-book"></i>
+              </div>
+              <span class="project-badge">productivity</span>
+            </div>
+            <div class="project-info">
+              <h3 class="project-card-title">Outreach CRM Tool</h3>
+              <p class="project-card-desc">
+                A personal CRM web application built to manage 50+ startup and internship contacts with filtering, status tracking, and notes. Cuts daily prospecting overhead by 40%.
+              </p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>JSON</span>
+              </div>
+              <div class="project-links">
+                <button class="btn-card-details" onclick="openProjectModal('outreach-crm')">
+                  Learn More <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: World Cup Predictor (Playable) -->
+          <div class="project-card glass-panel" data-category="business">
+            <div class="project-img-wrapper">
+              <div class="project-icon-box">
+                <i class="fas fa-trophy"></i>
+              </div>
+              <span class="project-badge">Live Interactive App</span>
+            </div>
+            <div class="project-info">
+              <h3 class="project-card-title">World Cup 2026 Bracket Challenge</h3>
+              <p class="project-card-desc">
+                An interactive web app allowing fans to predict the expanded 48-team FIFA World Cup 2026, rank group stages, and calculate knockout brackets.
+              </p>
+              <div class="project-tags">
+                <span>HTML/CSS</span>
+                <span>JavaScript</span>
+                <span>Bracket Physics</span>
+                <span>UX Design</span>
+              </div>
+              <div class="project-links">
+                <a href="projects/worldcup/index.html" target="_blank" class="btn-card-link" aria-label="Play World Cup Bracket Challenge">
+                  Play Challenge <i class="fas fa-external-link-alt"></i>
+                </a>
+                <button class="btn-card-details" onclick="openProjectModal('worldcup-predictor')">
+                  Details
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- RETRO TERMINAL SECTION -->
+      <section id="terminal" class="section-wrapper scroll-reveal">
+        <div class="section-header">
+          <span class="section-tag">Interactive Sandbox</span>
+          <h2 class="section-title">Retro Console Shell</h2>
+          <div class="accent-bar"></div>
+        </div>
+
+        <div class="terminal-container glass-panel">
+          <div class="terminal-header">
+            <div class="terminal-buttons">
+              <span class="term-dot close"></span>
+              <span class="term-dot minimize"></span>
+              <span class="term-dot maximize"></span>
+            </div>
+            <div class="terminal-title">pranav@laurier-bba:~</div>
+            <div class="terminal-right-badge"><i class="fas fa-network-wired"></i> Online</div>
+          </div>
+          
+          <div class="terminal-body" id="terminal-body" onclick="focusTerminalInput()">
+            <div class="terminal-output" id="terminal-output">
+              <div class="term-line">Welcome to Pranav's interactive command-line terminal! (v1.2.0)</div>
+              <div class="term-line">Type <span class="term-cmd">help</span> to list available commands and navigate his resume.</div>
+              <div class="term-line">&nbsp;</div>
+            </div>
+            
+            <div class="terminal-input-line">
+              <span class="terminal-prompt">pranav@laurier-bba:~$</span>
+              <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command line input">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS RADAR / PANEL SECTION -->
+      <section id="skills" class="section-wrapper scroll-reveal">
+        <div class="section-header">
+          <span class="section-tag">Capabilities</span>
+          <h2 class="section-title">Skills & Competencies</h2>
+          <div class="accent-bar"></div>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Skills Col 1: Tech & Automations -->
+          <div class="skills-panel glass-panel">
+            <h3 class="skills-panel-title"><i class="fas fa-laptop-code text-accent"></i> Tech & Automation</h3>
+            <div class="skills-list">
+              <div class="skill-item">
+                <div class="skill-name-row">
+                  <span>HTML / CSS</span>
+                  <span>Advanced</span>
+                </div>
+                <div class="skill-progress-bar"><div class="skill-progress" style="width: 85%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name-row">
+                  <span>Figma / Canva (Design)</span>
+                  <span>Intermediate-Advanced</span>
+                </div>
+                <div class="skill-progress-bar"><div class="skill-progress" style="width: 80%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name-row">
+                  <span>Gumloop (Workflow Automation)</span>
+                  <span>Intermediate-Advanced</span>
+                </div>
+                <div class="skill-progress-bar"><div class="skill-progress" style="width: 80%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name-row">
+                  <span>Python (Fundamentals)</span>
+                  <span>Intermediate</span>
+                </div>
+                <div class="skill-progress-bar"><div class="skill-progress" style="width: 60%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name-row">
+                  <span>Apollo.io & Excel</span>
+                  <span>Intermediate-Advanced</span>
+                </div>
+                <div class="skill-progress-bar"><div class="skill-progress" style="width: 75%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills Col 2: Business & Strategy -->
+          <div class="skills-panel glass-panel">
+            <h3 class="skills-panel-title"><i class="fas fa-chart-line text-accent"></i> Business & Strategy</h3>
+            <div class="skills-list">
+              <div class="skill-item">
+                <div class="skill-name-row">
+                  <span>Sponsorship Prospecting</span>
+                  <span>90%</span>
+                </div>
+                <div class="skill-progress-bar"><div class="skill-progress" style="width: 90%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name-row">
+                  <span>Cold Outreach & Sales Sales</span>
+                  <span>85%</span>
+                </div>
+                <div class="skill-progress-bar"><div class="skill-progress" style="width: 85%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name-row">
+                  <span>Event Operations & Logistics</span>
+                  <span>80%</span>
+                </div>
+                <div class="skill-progress-bar"><div class="skill-progress" style="width: 80%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name-row">
+                  <span>Market Research</span>
+                  <span>75%</span>
+                </div>
+                <div class="skill-progress-bar"><div class="skill-progress" style="width: 75%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name-row">
+                  <span>Brand Engagement Strategy</span>
+                  <span>80%</span>
+                </div>
+                <div class="skill-progress-bar"><div class="skill-progress" style="width: 80%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Sub-Panel -->
+        <div class="education-banner glass-panel">
+          <div class="edu-icon"><i class="fas fa-university"></i></div>
+          <div class="edu-details">
+            <h3>Wilfrid Laurier University</h3>
+            <p class="edu-degree">Bachelor of Business Administration (BBA) — Waterloo, ON</p>
+            <p class="edu-courses"><strong>Relevant Coursework:</strong> Understanding the Business Environment (BU111), Introductory Accounting (BU127), Microeconomics (EC120), Macroeconomics (EC140)</p>
+          </div>
+          <div class="edu-secondary">
+            <h3>Guelph Collegiate Vocational Institute</h3>
+            <p class="edu-degree">Ontario Secondary School Diploma | 90% Grade 12 Average</p>
+            <p class="edu-scholarships"><i class="fas fa-award"></i> Homelife Realty Scholarship (2025) &bull; Jack & Mary Burnett Scholarship (2025)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="section-wrapper scroll-reveal">
+        <div class="section-header">
+          <span class="section-tag">Get in Touch</span>
+          <h2 class="section-title">Start a Conversation</h2>
+          <div class="accent-bar"></div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Quick Channels -->
+          <div class="contact-info-panel">
+            <h3 class="contact-side-title">Let's build something next-gen</h3>
+            <p class="contact-side-desc">
+              Whether you are looking to secure sponsorships for your next event, build automated workflows to streamline operations, or discuss opportunities in Business & Tech, I'd love to chat.
+            </p>
+
+            <div class="contact-cards">
+              <a href="mailto:pranavsuri829@gmail.com" class="contact-card glass-panel">
+                <div class="contact-card-icon"><i class="far fa-envelope"></i></div>
+                <div class="contact-card-text">
+                  <span class="contact-card-label">Email Me</span>
+                  <span class="contact-card-value">pranavsuri829@gmail.com</span>
+                </div>
+              </a>
+
+              <a href="https://www.linkedin.com/in/pranavs-suresh" target="_blank" rel="noopener" class="contact-card glass-panel">
+                <div class="contact-card-icon"><i class="fab fa-linkedin-in"></i></div>
+                <div class="contact-card-text">
+                  <span class="contact-card-label">LinkedIn</span>
+                  <span class="contact-card-value">linkedin.com/in/pranavs-suresh</span>
+                </div>
+              </a>
+
+              <a href="tel:519-259-2299" class="contact-card glass-panel">
+                <div class="contact-card-icon"><i class="fas fa-phone-alt"></i></div>
+                <div class="contact-card-text">
+                  <span class="contact-card-label">Call or Text</span>
+                  <span class="contact-card-value">519-259-2299</span>
+                </div>
+              </a>
+
+              <div class="contact-card glass-panel">
+                <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="contact-card-text">
+                  <span class="contact-card-label">Location</span>
+                  <span class="contact-card-value">Waterloo, ON, Canada</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-panel glass-panel">
+            <form id="portfolio-contact-form">
+              <!-- Web3Forms Access Key (Get one free from web3forms.com) -->
+              <input type="hidden" name="access_key" value="246d6de5-f786-47d1-8c89-e2c17ac418a7">
+              
+              <div class="form-row-half">
+                <div class="form-group">
+                  <label for="form-name">Name</label>
+                  <input type="text" id="form-name" name="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                  <label for="form-email">Email</label>
+                  <input type="email" id="form-email" name="email" placeholder="john@company.com" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="form-subject">Subject</label>
+                <input type="text" id="form-subject" name="subject" placeholder="Partnership, Project, or Opportunity" required>
+              </div>
+              <div class="form-group">
+                <label for="form-message">Message</label>
+                <textarea id="form-message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+              </div>
+              
+              <button type="submit" id="form-submit-btn" class="btn-submit-glow">
+                <span>Send Message</span> <i class="far fa-paper-plane"></i>
+              </button>
+            </form>
+
+            <div id="form-success-alert" class="form-success-overlay">
+              <div class="success-alert-box glass-panel">
+                <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                <h3>Message Sent Successfully!</h3>
+                <p>Thanks for reaching out, Pranav will get back to you shortly.</p>
+                <button type="button" class="btn-primary" onclick="closeFormAlert()">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+<section id="qa" class="section-wrapper scroll-reveal">
+  <div class="section-header">
+    <span class="section-tag">Ask Me Anything</span>
+    <h2 class="section-title">Ask About Me</h2>
+    <div class="accent-bar"></div>
+  </div>
+  <div class="qa-container glass-panel">
+    <div id="chat-history" class="chat-history"></div>
+    <div class="chat-input-wrapper">
+      <input type="text" id="chat-input" placeholder="Ask a question..." aria-label="Ask a question" />
+      <button id="chat-submit" class="btn-primary-glow" aria-label="Submit question">Send</button>
+    </div>
+  </div>
+</section>
+
+  </div>
+
+  <!-- PROJECT DETAIL MODAL OVERLAYS -->
+  <div id="project-modal" class="modal-overlay" onclick="closeProjectModalOnBg(event)">
+    <div class="modal-card glass-panel">
+      <button class="modal-close-btn" onclick="closeProjectModal()" aria-label="Close modal">
+        <i class="fas fa-times"></i>
+      </button>
+      <div id="modal-content-area">
+        <!-- Dynamically injected project details -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

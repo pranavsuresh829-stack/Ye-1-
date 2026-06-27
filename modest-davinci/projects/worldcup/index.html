@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIFA World Cup 2026 Predictor & Bracket Challenge</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Predict the group stages, select wildcards, and construct your knockout bracket for the expanded 48-team FIFA World Cup 2026. Share your champion prediction with friends!">
+  <meta name="keywords" content="World Cup 2026, World Cup Predictor, Bracket Challenge, FIFA 2026, Soccer, Tournament Predictor, Round of 32">
+  <meta name="author" content="Antigravity">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- Background Glow FX -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <i class="fas fa-globe-americas logo-globe"></i>
+        <h1>WORLD CUP 2026</h1>
+        <span class="sub-badge">PREDICTOR</span>
+      </div>
+      <p class="header-tagline">Canada • Mexico • USA • 48 Teams Bracket Challenge</p>
+    </header>
+
+    <!-- Progress Navigation Bar -->
+    <nav class="progress-nav" aria-label="Prediction Steps">
+      <button class="nav-step active" data-step="1" onclick="goToStep(1)">
+        <span class="step-num">1</span>
+        <span class="step-label">Groups Stage</span>
+      </button>
+      <div class="nav-divider"></div>
+      <button class="nav-step" data-step="2" onclick="goToStep(2)">
+        <span class="step-num">2</span>
+        <span class="step-label">Wildcards</span>
+      </button>
+      <div class="nav-divider"></div>
+      <button class="nav-step" data-step="3" onclick="goToStep(3)">
+        <span class="step-num">3</span>
+        <span class="step-label">Knockouts</span>
+      </button>
+      <div class="nav-divider"></div>
+      <button class="nav-step" data-step="4" onclick="goToStep(4)">
+        <span class="step-num">4</span>
+        <span class="step-label">Champion</span>
+      </button>
+    </nav>
+
+    <!-- Main Content Views -->
+    <main class="main-content">
+      
+      <!-- STEP 1: Group Stage Rankings -->
+      <section id="step-1" class="step-view active">
+        <div class="view-header">
+          <h2><i class="fas fa-list-ol icon-accent"></i> Rank the Groups</h2>
+          <p>Click the <i class="fas fa-chevron-up"></i> and <i class="fas fa-chevron-down"></i> arrows on each team to rank them 1st to 4th. The top 2 from each group qualify automatically, and 3rd place enters the wildcard pool.</p>
+        </div>
+        
+        <div id="groups-grid" class="groups-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <div class="view-actions">
+          <button class="btn-primary" onclick="goToStep(2)">
+            Continue to Wildcards <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Wildcard Third Place Selection -->
+      <section id="step-2" class="step-view">
+        <div class="view-header">
+          <h2><i class="fas fa-ticket icon-accent"></i> Select Best Third-Place Teams</h2>
+          <p>The 2026 World Cup features 12 groups. In addition to the top two, the **eight best 3rd-place teams** qualify for the Round of 32. Select exactly **8** teams below to advance to the bracket.</p>
+        </div>
+
+        <div class="wildcard-status-container">
+          <div class="wildcard-status">
+            Selected: <span id="wildcard-count" class="wildcard-count-badge">0</span> <span class="dim">/ 8 teams</span>
+          </div>
+        </div>
+
+        <div id="wildcards-container" class="wildcards-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <div class="view-actions split">
+          <button class="btn-secondary" onclick="goToStep(1)">
+            <i class="fas fa-arrow-left"></i> Back to Groups
+          </button>
+          <button id="btn-to-step3" class="btn-primary" onclick="goToStep(3)" disabled>
+            Generate Knockout Bracket <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Knockout Bracket -->
+      <section id="step-3" class="step-view">
+        <div class="view-header">
+          <h2><i class="fas fa-sitemap icon-accent"></i> Knockout Bracket Challenge</h2>
+          <p>Predict every single-elimination matchup! Click on a team in each box score to select them as the winner. They will automatically advance to the next round.</p>
+        </div>
+
+        <!-- Mobile tabs to switch between rounds -->
+        <div class="mobile-tabs">
+          <button class="tab-btn active" onclick="switchMobileRound('r32')">R32</button>
+          <button class="tab-btn" onclick="switchMobileRound('r16')">R16</button>
+          <button class="tab-btn" onclick="switchMobileRound('qf')">QF</button>
+          <button class="tab-btn" onclick="switchMobileRound('sf')">SF</button>
+          <button class="tab-btn" onclick="switchMobileRound('final')">Finals</button>
+        </div>
+
+        <div class="bracket-scroll-container">
+          <div class="bracket-wrapper">
+            <!-- Round of 32 -->
+            <div class="bracket-column">
+              <div class="round-title-header">Round of 32</div>
+              <div id="bracket-r32" class="bracket-round r32-round"></div>
+            </div>
+            
+            <!-- Round of 16 -->
+            <div class="bracket-column">
+              <div class="round-title-header">Round of 16</div>
+              <div id="bracket-r16" class="bracket-round r16-round"></div>
+            </div>
+            
+            <!-- Quarterfinals -->
+            <div class="bracket-column">
+              <div class="round-title-header">Quarterfinals</div>
+              <div id="bracket-qf" class="bracket-round qf-round"></div>
+            </div>
+            
+            <!-- Semifinals -->
+            <div class="bracket-column">
+              <div class="round-title-header">Semifinals</div>
+              <div id="bracket-sf" class="bracket-round sf-round"></div>
+            </div>
+            
+            <!-- Finals -->
+            <div class="bracket-column finals-column">
+              <div class="round-title-header">The Finals</div>
+              <div class="finals-match-wrapper">
+                <div id="bracket-final" class="final-container"></div>
+                <div id="bracket-third" class="third-container"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="view-actions">
+          <button class="btn-secondary" onclick="goToStep(2)">
+            <i class="fas fa-arrow-left"></i> Back to Wildcards
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 4: Prediction Summary -->
+      <section id="step-4" class="step-view">
+        <div class="view-header">
+          <h2><i class="fas fa-award icon-accent"></i> Your World Cup Prediction</h2>
+          <p>Congratulations, your tournament bracket is complete! Here is your podium prediction for the 2026 FIFA World Cup.</p>
+        </div>
+
+        <div id="summary-card" class="summary-card">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <div class="summary-actions">
+          <button class="btn-primary btn-share" onclick="copyPredictionText()">
+            <i class="fas fa-copy"></i> Copy Prediction Summary
+          </button>
+          <button class="btn-secondary btn-reset" onclick="resetPredictor()">
+            <i class="fas fa-undo"></i> Start New Prediction
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 World Cup Predictor. Built for the tournament starting June 11, 2026.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
